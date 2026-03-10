@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Your Creative Style — @serenacreando</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Instrument+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:     #F0E9DF;
+  --bg2:    #E8E0D4;
+  --card:   #FAF6F0;
+  --ink:    #1A1208;
+  --ink2:   #3A2818;
+  --mid:    #4A3728;
+  --lo:     #6A5848;
+  --dust:   #6A5848;
+  --terra:  #B85535;
+  --terra2: #D4845E;
+  --border: rgba(26,18,8,0.15);
+  --border: rgba(30,22,16,0.12);
+}
+
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Instrument Sans', sans-serif;
+  font-weight: 300;
+  overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width:3px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--terra); border-radius:2px; }
+
+/* ─── NAV ─── */
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:500;
+  padding:20px 56px;
+  display:flex; align-items:center; justify-content:space-between;
+  background:rgba(240,233,223,0.95);
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+}
+.nav-brand {
+  font-family:'Playfair Display',serif;
+  font-style:italic; font-size:15px; color:var(--ink); letter-spacing:0.06em;
+}
+.nav-step {
+  font-size:10px; letter-spacing:0.22em; text-transform:uppercase; color:var(--lo);
+}
+
+/* ─── PAGE SYSTEM ─── */
+.page { display:none; min-height:100vh; }
+.page.active { display:block; }
+
+/* ─── HERO ─── */
+.hero {
+  min-height:100vh;
+  display:flex; flex-direction:column; justify-content:center;
+  padding:140px 56px 80px; position:relative; overflow:hidden;
+}
+
+.h-grid {
+  position:absolute; inset:0; pointer-events:none;
+  display:none;
+}
+.h-glow {
+  position:absolute; inset:0; pointer-events:none;
+  background:
+    radial-gradient(ellipse 55% 65% at 72% 35%, rgba(191,95,57,0.13) 0%,transparent 65%),
+    radial-gradient(ellipse 40% 50% at 18% 78%, rgba(200,160,80,0.07) 0%,transparent 60%);
+}
+
+.hero-inner { position:relative; z-index:2; max-width:1080px; margin:0 auto; width:100%; }
+
+.h-kicker {
+  display:flex; align-items:center; gap:12px;
+  font-size:10px; letter-spacing:0.28em; text-transform:uppercase; color:var(--terra2);
+  margin-bottom:40px;
+}
+.h-kicker::before { content:''; width:36px; height:1px; background:var(--terra); display:block; }
+
+.h-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(58px,9vw,130px);
+  font-weight:400; line-height:0.9; letter-spacing:-0.02em;
+  margin-bottom:48px;
+}
+.h-title em { font-style:italic; }
+.h-title .t { color:var(--terra); }
+.h-title .i2 { display:block; padding-left:clamp(28px,6vw,100px); }
+.h-title .i3 { display:block; padding-left:clamp(56px,12vw,200px); }
+
+.h-body {
+  max-width:500px; font-size:15px; color:var(--mid); line-height:1.9;
+  padding-left:24px; border-left:2px solid rgba(184,85,53,0.3);
+  margin-bottom:56px;
+}
+
+.btn-p {
+  display:inline-flex; align-items:center; gap:10px;
+  padding:15px 36px; border-radius:2px;
+  background:var(--terra); color:#FAF6F0;
+  font-family:'Instrument Sans',sans-serif;
+  font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+  border:none; cursor:pointer;
+  transition:background 0.22s, transform 0.2s;
+}
+.btn-p:hover { background:var(--terra2); transform:translateY(-2px); }
+
+.btn-g {
+  font-size:10px; letter-spacing:0.2em; text-transform:uppercase;
+  color:var(--lo); background:none; border:none;
+  text-decoration:underline; text-underline-offset:4px; cursor:pointer;
+  transition:color 0.2s;
+}
+.btn-g:hover { color:var(--ink); }
+
+/* ─── SHARED LAYOUT ─── */
+.pg-wrap { max-width:860px; margin:0 auto; padding:130px 56px 80px; }
+
+.s-tag {
+  font-size:10px; letter-spacing:0.28em; text-transform:uppercase; color:var(--terra);
+  display:flex; align-items:center; gap:10px; margin-bottom:14px;
+}
+.s-tag::before { content:''; width:18px; height:1px; background:var(--terra); }
+
+.s-h2 {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(34px,5vw,58px); font-weight:400; line-height:1.05;
+  margin-bottom:16px;
+}
+.s-h2 em { font-style:italic; color:var(--terra); }
+
+.s-rule { width:36px; height:1px; background:var(--terra); margin-bottom:28px; }
+.s-sub { font-size:14px; color:var(--mid); line-height:1.9; }
+
+/* ─── REFLECTION ─── */
+.refl-list { display:flex; flex-direction:column; gap:28px; margin:48px 0 56px; }
+
+.refl-card {
+  padding:36px 40px; position:relative;
+  border:1px solid var(--border); border-radius:2px;
+  background:var(--card);
+  transition:border-color 0.3s, background 0.3s;
+}
+.refl-card:hover { border-color:var(--terra); background:var(--card); }
+
+.refl-n {
+  position:absolute; top:10px; right:22px;
+  font-family:'Playfair Display',serif;
+  font-size:64px; font-weight:400; color:rgba(184,85,53,0.1); line-height:1;
+}
+.refl-card h3 {
+  font-family:'Playfair Display',serif;
+  font-size:19px; font-style:italic; font-weight:400;
+  color:var(--ink); margin-bottom:10px;
+}
+.refl-card p { font-size:13px; color:var(--mid); line-height:1.85; margin-bottom:16px; }
+
+.refl-ta {
+  width:100%; background:#fff;
+  border:1px solid var(--border); border-radius:2px;
+  color:var(--ink); font-family:'Instrument Sans',sans-serif;
+  font-size:13px; font-weight:300; padding:13px 16px;
+  resize:vertical; min-height:72px; line-height:1.75; outline:none;
+  transition:border-color 0.25s;
+}
+.refl-ta:focus { border-color:rgba(200,160,80,0.35); }
+.refl-ta::placeholder { color:rgba(26,18,8,0.3); }
+
+.refl-btns { display:flex; align-items:center; gap:20px; }
+
+/* ─── QUIZ ─── */
+.quiz-layout {
+  display:grid; grid-template-columns:260px 1fr; min-height:100vh;
+}
+
+.quiz-side {
+  background:var(--bg2);
+  border-right:1px solid var(--border);
+  padding:130px 32px 60px;
+  position:sticky; top:0; height:100vh;
+  display:flex; flex-direction:column; justify-content:space-between;
+  overflow:hidden;
+}
+.qs-title {
+  font-family:'Playfair Display',serif;
+  font-size:24px; font-weight:400; line-height:1.25;
+  margin-bottom:32px;
+}
+.qs-title em { font-style:italic; color:var(--terra); }
+.qs-stage { font-size:12px; color:#3A2818; line-height:1.8; margin-bottom:28px; }
+
+.prog-label { font-size:9px; letter-spacing:0.22em; text-transform:uppercase; color:var(--dust); margin-bottom:10px; }
+.prog-bar { height:1px; background:rgba(26,18,8,0.12); border-radius:1px; margin-bottom:8px; }
+.prog-fill { height:100%; background:var(--terra); border-radius:1px; transition:width 0.5s ease; }
+.prog-frac { font-size:11px; color:var(--dust); }
+.prog-frac b { color:var(--terra); }
+
+.qs-hint {
+  font-size:12px; color:#5A4030; line-height:1.85;
+  border-top:1px solid var(--border); padding-top:22px; margin-top:22px;
+  font-style:italic;
+}
+
+.quiz-main { padding:130px 60px 80px; }
+
+.q-stage-lbl {
+  font-size:10px; letter-spacing:0.26em; text-transform:uppercase;
+  color:var(--terra); margin-bottom:18px;
+}
+.q-text {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(22px,3vw,34px); font-weight:400; color:var(--ink);
+  line-height:1.3; margin-bottom:10px; min-height:90px;
+}
+.q-sub { font-size:13px; color:#5A4030; margin-bottom:40px; line-height:1.7; font-style:italic; }
+
+.q-opts { display:flex; flex-direction:column; gap:10px; margin-bottom:36px; }
+
+.q-opt {
+  padding:20px 26px;
+  border:1px solid var(--border); border-radius:2px;
+  background:var(--card); color:#1A1208;
+  font-family:'Instrument Sans',sans-serif; font-size:14px;
+  font-weight:400; line-height:1.55; text-align:left; cursor:pointer;
+  transition:all 0.2s;
+  display:flex; align-items:flex-start; gap:14px;
+}
+.q-opt:hover { border-color:var(--terra); background:var(--card); color:var(--ink); }
+.q-opt.sel { border-color:var(--terra); background:rgba(184,85,53,0.08); color:var(--ink); }
+
+.opt-ltr {
+  width:22px; height:22px; flex-shrink:0; border-radius:50%;
+  border:1px solid rgba(26,18,8,0.3);
+  display:flex; align-items:center; justify-content:center;
+  font-size:10px; letter-spacing:0; color:#1A1208;
+  transition:all 0.2s;
+}
+.q-opt.sel .opt-ltr { border-color:var(--terra); color:var(--terra); background:rgba(191,95,57,0.15); }
+
+.q-nav { display:flex; align-items:center; gap:18px; }
+
+.btn-next {
+  padding:13px 32px; border-radius:2px;
+  background:var(--terra); color:#FAF6F0;
+  border:none; font-family:'Instrument Sans',sans-serif;
+  font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+  cursor:pointer; transition:background 0.2s, opacity 0.2s;
+  opacity:0.35; pointer-events:none;
+}
+.btn-next.on { opacity:1; pointer-events:all; }
+.btn-next.on:hover { background:var(--terra2); }
+
+.q-ct { font-size:11px; color:#3A2818; }
+
+/* Stage bridge */
+.stage-bridge {
+  padding:80px 60px;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  background:var(--bg2);
+}
+.stage-bridge h3 {
+  font-family:'Playfair Display',serif;
+  font-size:30px; font-weight:400; color:var(--ink); margin-bottom:14px;
+}
+.stage-bridge h3 em { font-style:italic; color:var(--terra); }
+.stage-bridge p { font-size:14px; color:var(--mid); line-height:1.85; max-width:460px; margin-bottom:28px; }
+
+/* ─── RESULT ─── */
+.result-page { background:var(--bg); }
+
+.result-hero {
+  min-height:100vh;
+  padding:130px 56px 80px;
+  display:flex; align-items:center;
+  position:relative; overflow:hidden;
+}
+
+.r-glow {
+  position:absolute; inset:0; pointer-events:none;
+  transition:background 1s ease;
+}
+
+.result-inner {
+  position:relative; z-index:2;
+  max-width:1080px; margin:0 auto; width:100%;
+  display:grid; grid-template-columns:1fr 1fr; gap:72px; align-items:start;
+}
+
+.r-tag {
+  font-size:10px; letter-spacing:0.28em; text-transform:uppercase;
+  color:var(--terra); margin-bottom:22px;
+  display:flex; align-items:center; gap:10px;
+}
+.r-tag::before { content:''; width:20px; height:1px; background:var(--terra); }
+
+.r-name {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(48px,7vw,88px);
+  font-weight:400; line-height:0.92; margin-bottom:32px; color:var(--ink);
+}
+.r-name em { font-style:italic; color:var(--terra); }
+
+.r-tagline {
+  font-family:'Playfair Display',serif;
+  font-size:18px; font-style:italic; color:var(--ink2);
+  line-height:1.7; margin-bottom:28px;
+  padding-left:20px; border-left:2px solid rgba(184,85,53,0.3);
+}
+
+.r-desc { font-size:14px; color:var(--mid); line-height:1.95; margin-bottom:36px; }
+
+.r-traits { display:flex; flex-wrap:wrap; gap:8px; }
+.r-trait {
+  font-size:9px; letter-spacing:0.18em; text-transform:uppercase;
+  padding:6px 13px; border:1px solid rgba(184,85,53,0.3);
+  border-radius:1px; color:var(--terra);
+}
+
+/* Right column cards */
+.r-cards { display:flex; flex-direction:column; gap:24px; }
+
+.r-card {
+  border:1px solid var(--border); border-radius:2px;
+  background:var(--card); padding:28px 30px;
+  transition:border-color 0.3s;
+}
+.r-card:hover { border-color:var(--terra); }
+
+.r-card-tag {
+  font-size:9px; letter-spacing:0.25em; text-transform:uppercase;
+  color:var(--terra); margin-bottom:14px;
+}
+
+.r-card h4 {
+  font-family:'Playfair Display',serif;
+  font-size:18px; font-weight:400; color:var(--ink); margin-bottom:14px;
+}
+
+/* Palette */
+.palette-row { display:flex; gap:3px; height:52px; border-radius:2px; overflow:hidden; margin-bottom:10px; }
+.pal-sw { flex:1; transition:flex 0.3s; cursor:default; }
+.pal-sw:hover { flex:1.8; }
+.pal-names { display:flex; gap:4px; flex-wrap:wrap; }
+.pal-name { font-size:9px; letter-spacing:0.1em; color:var(--lo); }
+
+/* Artists */
+.artist-list { display:flex; flex-direction:column; gap:0; }
+.artist-item {
+  padding:11px 0;
+  border-bottom:1px solid var(--border);
+  display:flex; align-items:baseline; gap:12px;
+  font-size:13px; color:var(--ink2); line-height:1.5;
+  transition:color 0.2s;
+}
+.artist-item:last-child { border-bottom:none; }
+.artist-item:hover { color:var(--ink); }
+.artist-item::before { content:'→'; color:var(--terra); font-size:11px; flex-shrink:0; }
+.artist-country { font-size:10px; color:var(--lo); margin-left:auto; flex-shrink:0; font-style:italic; }
+
+/* Secondary note */
+.r-secondary {
+  max-width:1080px; margin:0 auto;
+  padding:48px 56px;
+  border-top:1px solid var(--border);
+  display:flex; align-items:center; gap:20px;
+}
+.r-secondary p { font-size:13px; color:var(--lo); font-style:italic; }
+.r-secondary strong { color:var(--gold); font-style:normal; font-weight:400; }
+
+/* Restart */
+.r-restart {
+  max-width:1080px; margin:0 auto;
+  padding:32px 56px 52px;
+  display:flex; justify-content:flex-end;
+}
+.btn-restart {
+  padding:11px 26px; border:1px solid var(--border);
+  border-radius:2px; background:transparent;
+  color:var(--lo); font-size:10px; letter-spacing:0.18em; text-transform:uppercase;
+  cursor:pointer; font-family:'Instrument Sans',sans-serif; transition:all 0.25s;
+}
+.btn-restart:hover { border-color:var(--terra); color:var(--terra); }
+
+/* ─── FOOTER ─── */
+footer {
+  border-top:1px solid var(--border);
+  padding:36px 56px;
+  display:flex; align-items:center; justify-content:space-between;
+}
+.f-brand { font-family:'Playfair Display',serif; font-style:italic; font-size:13px; color:var(--ink); }
+.f-note { font-size:10px; letter-spacing:0.1em; color:var(--lo); }
+
+/* ─── ANIMATION ─── */
+.fade { opacity:0; transform:translateY(16px); animation:fadeUp 0.55s ease forwards; }
+@keyframes fadeUp { to { opacity:1; transform:translateY(0); } }
+.d1 { animation-delay:0.1s; } .d2 { animation-delay:0.2s; } .d3 { animation-delay:0.3s; }
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:860px) {
+  nav { padding:18px 24px; }
+  .hero, .r-restart, .r-secondary { padding-left:24px; padding-right:24px; }
+  .h-title { font-size:clamp(48px,12vw,80px); }
+  .pg-wrap { padding:120px 24px 60px; }
+  .quiz-layout { grid-template-columns:1fr; }
+  .quiz-side { display:none; }
+  .quiz-main { padding:120px 24px 60px; }
+  .result-inner { grid-template-columns:1fr; gap:48px; }
+  .result-hero { padding:120px 24px 60px; }
+  footer { padding:28px 24px; flex-direction:column; gap:10px; text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-brand">@serenacreando</div>
+  <div class="nav-step" id="navStep">Module 12 · Style Discovery</div>
+</nav>
+
+<!-- ════════════════════════════ HERO ════════════════════════════ -->
+<div id="pg-hero" class="page active">
+  <div class="hero">
+    <div class="h-grid"></div>
+    <div class="h-glow"></div>
+    <div class="hero-inner">
+      <div class="h-kicker">A complement to Module 12</div>
+      <h1 class="h-title">
+        <em class="t">Who</em>
+        <span class="i2"><em>are you</em></span>
+        <span class="i3">as an artist<span class="t">?</span></span>
+      </h1>
+      <p class="h-body">
+        Your creative identity already exists — it's woven into every object you love, every image that stops you, every feeling your hands already know. This tool helps you name it, and gives you a clear direction to develop it.
+      </p>
+      <div style="display:flex; align-items:center; gap:24px;">
+        <button class="btn-p" onclick="goTo('pg-reflect')">Begin →</button>
+        <button class="btn-g" onclick="goTo('pg-quiz')">Skip to quiz</button>
+      </div>
+    </div>
+  </div>
+  <footer>
+    <span class="f-brand">@serenacreando</span>
+    <span class="f-note">Module 12 · Complementary material</span>
+  </footer>
+</div>
+
+<!-- ════════════════════════════ REFLECT ════════════════════════════ -->
+<div id="pg-reflect" class="page">
+  <div class="pg-wrap">
+    <div class="fade">
+      <p class="s-tag">Before the quiz</p>
+      <h2 class="s-h2">A moment to <em>look inward</em></h2>
+      <div class="s-rule"></div>
+      <p class="s-sub">These prompts are just for you — no right answers. Write whatever comes first. The goal is to warm up your instincts before the quiz so your answers come from a deeper place.</p>
+    </div>
+
+    <div class="refl-list fade d1">
+
+      <div class="refl-card">
+        <span class="refl-n">1</span>
+        <h3>What's one object in your home that you truly love — and what is it about it?</h3>
+        <p>Not the most expensive or impressive. The one that when you look at it, something quiet inside you says "yes, this is mine." What does it look like? What feeling does it give you?</p>
+        <textarea class="refl-ta" placeholder="Write freely — this is just for you..."></textarea>
+      </div>
+
+      <div class="refl-card">
+        <span class="refl-n">2</span>
+        <h3>Imagine the most beautiful ceramic piece you've ever seen. Describe it.</h3>
+        <p>Real or imagined. What does it look like — the color, the surface, the weight? Is it rough or smooth? Simple or complex? What feeling do you get when you imagine holding it?</p>
+        <textarea class="refl-ta" placeholder="Let the image come to you..."></textarea>
+      </div>
+
+      <div class="refl-card">
+        <span class="refl-n">3</span>
+        <h3>What one word, if it described your art, would make you feel most proud?</h3>
+        <p>Delicate, bold, honest, alive, quiet, wild, unexpected, warm, precise, grounded, strange, timeless... don't overthink it — what was the first word that made you pause?</p>
+        <textarea class="refl-ta" placeholder="One word or a few — whatever comes naturally..."></textarea>
+      </div>
+
+    </div>
+
+    <div class="refl-btns fade d2">
+      <button class="btn-p" onclick="goTo('pg-quiz')">I'm ready for the quiz →</button>
+      <button class="btn-g" onclick="goTo('pg-hero')">← Back</button>
+    </div>
+  </div>
+  <footer>
+    <span class="f-brand">@serenacreando</span>
+    <span class="f-note">Module 12 · Complementary material</span>
+  </footer>
+</div>
+
+<!-- ════════════════════════════ QUIZ ════════════════════════════ -->
+<div id="pg-quiz" class="page">
+  <div class="quiz-layout">
+    <div class="quiz-side">
+      <div>
+        <p style="font-size:10px;letter-spacing:0.22em;text-transform:uppercase;color:var(--terra);margin-bottom:18px;">Style Discovery</p>
+        <div class="qs-title">Finding your <em>creative voice</em></div>
+        <div class="qs-stage" id="sideStage"></div>
+      </div>
+      <div>
+        <div class="prog-label">Progress</div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill" style="width:0%"></div></div>
+        <div class="prog-frac"><b id="qNum">0</b> of <span id="qTotal">11</span></div>
+        <div class="qs-hint">Answer from your gut — not what you think your style should be. There are no wrong answers here.</div>
+      </div>
+    </div>
+    <div class="quiz-main" id="quizMain"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════ RESULT ════════════════════════════ -->
+<div id="pg-result" class="page result-page">
+  <!-- Injected by JS -->
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════
+//  QUESTIONS  (11 total · 5 instinct + bridge + 6 depth)
+// ═══════════════════════════════════════════════════════════════════
+const QS = [
+  // ── STAGE 1 · INSTINCT ──
+  {
+    st:1, lbl:"Stage 1 · Instinct",
+    q:"You have fresh clay in your hands. Before any plan, your hands move toward…",
+    sub:"Trust the very first impulse.",
+    opts:[
+      {t:"Pulling it upward — I want to feel it become something tall", v:{organic:2,expressive:1}},
+      {t:"Pressing it flat and cutting a deliberate, clean shape", v:{minimalist:3}},
+      {t:"Making the surface more interesting — adding texture and marks", v:{textural:2,organic:1}},
+      {t:"Shaping something that holds a feeling I have right now", v:{expressive:2,narrative:1}},
+    ]
+  },
+  {
+    st:1, lbl:"Stage 1 · Instinct",
+    q:"The part of a finished piece that you notice first is always…",
+    sub:"What catches you before anything else.",
+    opts:[
+      {t:"The silhouette — whether the shape is interesting or surprising", v:{minimalist:3}},
+      {t:"The surface — every mark, texture, or beautiful imperfection", v:{textural:2,organic:1}},
+      {t:"The color — harmonious, unexpected, or bold", v:{expressive:1,maximalist:2}},
+      {t:"The feeling it gives — peaceful, playful, melancholic, alive", v:{narrative:2,expressive:1}},
+    ]
+  },
+  {
+    st:1, lbl:"Stage 1 · Instinct",
+    q:"Scrolling past hundreds of ceramic pieces, the one that stops you is…",
+    sub:"Your gut reaction, before your brain catches up.",
+    opts:[
+      {t:"A perfectly proportioned white vessel — nothing extra, nothing missing", v:{minimalist:3}},
+      {t:"A rough, uneven bowl that looks like it grew from the earth", v:{organic:3}},
+      {t:"A piece with dramatic color and bold, confident geometry", v:{maximalist:3}},
+      {t:"Something that tells a story — a symbol, a scene, pressed into clay", v:{narrative:3}},
+      {t:"A heavily textured surface — layered marks, carved lines, depth", v:{textural:3}},
+    ]
+  },
+  {
+    st:1, lbl:"Stage 1 · Instinct",
+    q:"When something goes 'wrong' while making — an unexpected crack, a dent…",
+    sub:"What's your honest first reaction?",
+    opts:[
+      {t:"I embrace it — accidents are usually more interesting than plans", v:{organic:2,expressive:1}},
+      {t:"I try to incorporate it so it looks intentional", v:{textural:3}},
+      {t:"I start over — the piece needs to match what I had in mind", v:{minimalist:4}},
+      {t:"I stop and listen to what it's trying to show me", v:{narrative:2,organic:1}},
+    ]
+  },
+  {
+    st:1, lbl:"Stage 1 · Instinct",
+    q:"The atmosphere you create best in is…",
+    sub:"Where your hands feel most free.",
+    opts:[
+      {t:"Clean and ordered — only what I need, no distractions", v:{minimalist:3}},
+      {t:"A little chaotic — tools everywhere, multiple things in progress", v:{organic:2,expressive:1}},
+      {t:"Surrounded by nature — plants, stones, collected objects", v:{organic:2,textural:1}},
+      {t:"Full of images, references, colors pinned around me", v:{narrative:2,maximalist:1}},
+    ]
+  },
+
+  // ── STAGE 2 · DEPTH ──
+  {
+    st:2, lbl:"Stage 2 · Depth",
+    q:"What gives a collection of your pieces coherence?",
+    sub:"What makes several pieces feel like they belong together.",
+    opts:[
+      {t:"A shared color palette running through all of them", v:{maximalist:3}},
+      {t:"A shared quiet mood or feeling — they breathe the same air", v:{minimalist:2,narrative:1}},
+      {t:"A shared texture or mark — the same surface language repeated", v:{textural:3}},
+      {t:"A shared concept — each piece explores the same idea differently", v:{narrative:2,expressive:1}},
+      {t:"A shared silhouette — variations on the same essential form", v:{minimalist:3}},
+    ]
+  },
+  {
+    st:2, lbl:"Stage 2 · Depth",
+    q:"The role you want your art to play in someone's life is…",
+    sub:"What you want to give the person who lives with your piece.",
+    opts:[
+      {t:"A quiet presence — it makes every day a little calmer", v:{minimalist:3}},
+      {t:"A conversation — something they pick up, examine, and think about", v:{textural:2,narrative:1}},
+      {t:"An emotion — something they look at and feel something they can't name", v:{narrative:2,expressive:1}},
+      {t:"A statement — it changes the whole energy of the space", v:{maximalist:2,expressive:1}},
+      {t:"A connection to nature — it brings something honest and earthy into modern life", v:{organic:3}},
+    ]
+  },
+  {
+    st:2, lbl:"Stage 2 · Depth",
+    q:"If you had to work under one creative constraint for a year, you'd choose…",
+    sub:"Constraints reveal your deepest instincts.",
+    opts:[
+      {t:"Only two colors — one neutral, one accent. All variation from form.", v:{minimalist:3}},
+      {t:"Only natural materials — no commercial glazes, only earth and fire", v:{organic:3}},
+      {t:"Every piece must represent a specific memory or moment", v:{narrative:3}},
+      {t:"No smooth surfaces — every piece must be deeply, richly textured", v:{textural:3}},
+      {t:"Every piece must surprise — if it's been done before, start over", v:{expressive:2,maximalist:1}},
+    ]
+  },
+  {
+    st:2, lbl:"Stage 2 · Depth",
+    q:"The feeling you most want someone to have when they pick up your piece…",
+    sub:"Be honest — what would feel like a real success?",
+    opts:[
+      {t:"Calm — like taking a slow, deep breath", v:{minimalist:3}},
+      {t:"Curious — wanting to look closer and longer", v:{textural:2,narrative:1}},
+      {t:"Moved — an emotion they can't quite name", v:{expressive:2,narrative:1}},
+      {t:"Grounded — connected to something real and natural", v:{organic:3}},
+      {t:"Surprised — they didn't expect it to be like this", v:{maximalist:2,expressive:1}},
+    ]
+  },
+  {
+    st:2, lbl:"Stage 2 · Depth",
+    q:"In five years, your fully developed style looks like…",
+    sub:"Let yourself dream. Your north star.",
+    opts:[
+      {t:"Refined — every curve and proportion exactly right", v:{minimalist:4}},
+      {t:"Timeless — pieces that feel ancient and deeply earthy", v:{organic:2,textural:1}},
+      {t:"Unmistakable — people recognize your work instantly", v:{expressive:2,maximalist:1}},
+      {t:"A full visual language — each collection a chapter in a longer story", v:{narrative:3}},
+    ]
+  },
+  {
+    st:2, lbl:"Stage 2 · Depth",
+    q:"The ceramic artist whose work stops your heart creates…",
+    sub:"Not the most famous — the one that gives you a feeling.",
+    opts:[
+      {t:"Perfect functional objects — beauty through pure form and proportion", v:{minimalist:3}},
+      {t:"Raw, unglazed work — pieces that feel ancient and absolutely honest", v:{organic:2,textural:1}},
+      {t:"Boundary-breaking sculpture — challenges what ceramics even is", v:{expressive:2,maximalist:1}},
+      {t:"Work that holds culture, memory, and identity in clay", v:{narrative:3}},
+      {t:"Maximalist pattern and color — a visual feast that fills you up", v:{maximalist:3}},
+    ]
+  },
+];
+
+// ═══════════════════════════════════════════════════════════════════
+//  6 PROFILES
+// ═══════════════════════════════════════════════════════════════════
+const PROFILES = {
+  minimalist: {
+    name:["The Quiet","Architect"],
+    tagline:"You make silence visible.",
+    desc:"Your aesthetic instinct moves toward reduction, not addition — and that's one of the rarest and most powerful instincts in craft. You understand, almost without being taught, that restraint is not absence. It's the highest form of intention. Your pieces will be the ones people return to again and again, never quite getting tired of them, because they hold space without demanding it. In ceramics, this path leads toward mastery of proportion, balance, and the quiet perfection of a single form made exactly right.",
+    traits:["Intentional","Proportional","Timeless","Refined","Deliberate"],
+    palette:["#F0EBE0","#D8CCBA","#B8A48A","#7A6858","#3A2E26"],
+    paletteNames:["Warm White","Linen","Driftwood Sand","Tobacco","Deep Earth"],
+    artists:[
+      {name:"Lucie Rie", country:"Austria / UK"},
+      {name:"Edmund de Waal", country:"UK"},
+      {name:"Rupert Spira", country:"UK"},
+      {name:"Shiro Tsujimura", country:"Japan"},
+      {name:"Jennifer Lee", country:"UK"},
+    ],
+    bgGlow:"radial-gradient(ellipse 70% 70% at 65% 35%, rgba(184,164,138,0.12) 0%,transparent 65%), radial-gradient(ellipse 40% 50% at 20% 80%, rgba(122,104,88,0.08) 0%,transparent 55%)"
+  },
+  organic: {
+    name:["The Earth","Keeper"],
+    tagline:"You create the way rivers carve stone.",
+    desc:"You are drawn to clay precisely because it is one of the most honest materials on earth — it records everything. Your fingerprints, your pressure, your pauses. Your style will be rooted in the natural world: forms that feel grown rather than built, surfaces that carry the evidence of process. You don't fight the material — you listen to it. And the pieces you make will feel like they've always existed, like you found them rather than invented them. That's not an accident. That's your gift.",
+    traits:["Intuitive","Earthbound","Patient","Process-led","Honest"],
+    palette:["#D4B896","#B89060","#8B5A30","#5A3A1A","#2C1A0E"],
+    paletteNames:["Sandy Beige","Warm Clay","Terra","Walnut","Dark Earth"],
+    artists:[
+      {name:"Magdalene Odundo", country:"Kenya / UK"},
+      {name:"Akira Satake", country:"Japan / USA"},
+      {name:"Lucie Rie", country:"Austria / UK"},
+      {name:"Tsuji Momoko", country:"Japan"},
+      {name:"Warren MacKenzie", country:"USA"},
+    ],
+    bgGlow:"radial-gradient(ellipse 65% 65% at 68% 38%, rgba(139,90,48,0.14) 0%,transparent 62%), radial-gradient(ellipse 40% 50% at 18% 75%, rgba(212,184,150,0.08) 0%,transparent 55%)"
+  },
+  expressive: {
+    name:["The Emotional","Cartographer"],
+    tagline:"You map what can't be said in words.",
+    desc:"Your clay work is inherently autobiographical. Whether you intend it or not, what you're living finds its way into what you make. Your style will evolve directly with your life — and that's not a weakness, it's a signature. Your most powerful pieces will come not from technical mastery alone, but from the moments when you stop performing and start speaking. Your identity as an artist is inseparable from your identity as a person, and the sooner you lean into that, the more original and irreplaceable your work becomes.",
+    traits:["Autobiographical","Process-led","Emotionally honest","Courageous","Evolving"],
+    palette:["#C8604A","#D89060","#D4A060","#8A7080","#3A2840"],
+    paletteNames:["Burnt Terra","Warm Copper","Amber","Dusty Mauve","Deep Plum"],
+    artists:[
+      {name:"Toshiko Takaezu", country:"USA / Japan"},
+      {name:"Ken Price", country:"USA"},
+      {name:"Betty Woodman", country:"USA"},
+      {name:"Theaster Gates", country:"USA"},
+      {name:"Kathy Butterly", country:"USA"},
+    ],
+    bgGlow:"radial-gradient(ellipse 65% 65% at 68% 35%, rgba(200,96,74,0.13) 0%,transparent 62%), radial-gradient(ellipse 40% 50% at 18% 78%, rgba(138,112,128,0.08) 0%,transparent 55%)"
+  },
+  textural: {
+    name:["The Surface","Poet"],
+    tagline:"You write with your hands on the skin of things.",
+    desc:"You see the surface of a ceramic piece as a landscape — a place where time is recorded, where process is made visible, where the maker's presence is undeniable. Your instinct is to make the skin of a piece as rich and complex as its form, because you understand that texture is not decoration — it's information. Every mark you leave is a kind of signature. Your work will be the kind that people need to hold, that rewards anyone who takes the time to look closely. That closeness is your art.",
+    traits:["Detail-oriented","Tactile","Patient","Layered","Precise"],
+    palette:["#C8A07A","#A07850","#705030","#403020","#C0B090"],
+    paletteNames:["Warm Sand","Raw Sienna","Umber","Dark Earth","Pale Stone"],
+    artists:[
+      {name:"Hans Coper", country:"Germany / UK"},
+      {name:"Hitomi Hosono", country:"Japan / UK"},
+      {name:"Carol McNicoll", country:"UK"},
+      {name:"Jennifer Lee", country:"UK"},
+      {name:"Lucie Rie", country:"Austria / UK"},
+    ],
+    bgGlow:"radial-gradient(ellipse 65% 65% at 68% 35%, rgba(160,120,80,0.13) 0%,transparent 62%), radial-gradient(ellipse 40% 50% at 18% 78%, rgba(200,160,120,0.08) 0%,transparent 55%)"
+  },
+  narrative: {
+    name:["The","Mythmaker"],
+    tagline:"Every piece you make is a chapter.",
+    desc:"You can't make something without it meaning something. Your aesthetic is inseparable from your content — you don't make beautiful objects, you make objects that hold a world. Your work grows naturally into series and collections, because each piece is part of a larger conversation. The techniques you choose, the colors you select, the forms you build are all in service of the story you're telling. Your greatest gift is that your identity as an artist is crystal clear: you always know what you're saying. Your path is learning to say it more powerfully each time.",
+    traits:["Conceptual","Symbolic","Series-thinker","Intentional","Storytelling"],
+    palette:["#7A5840","#A07860","#C8A880","#D4C0A0","#E8D8C0"],
+    paletteNames:["Umber","Warm Clay","Honey","Soft Wheat","Pale Linen"],
+    artists:[
+      {name:"Grayson Perry", country:"UK"},
+      {name:"Roberto Lugo", country:"USA"},
+      {name:"Theaster Gates", country:"USA"},
+      {name:"Ai Weiwei", country:"China / Global"},
+      {name:"Virgil Ortiz", country:"USA / Cochiti Pueblo"},
+    ],
+    bgGlow:"radial-gradient(ellipse 65% 65% at 68% 35%, rgba(122,88,64,0.13) 0%,transparent 62%), radial-gradient(ellipse 40% 50% at 18% 78%, rgba(200,168,128,0.08) 0%,transparent 55%)"
+  },
+  maximalist: {
+    name:["The Abundant","One"],
+    tagline:"You make rooms feel more alive.",
+    desc:"Your instinct is to add, to layer, to push further — and to trust that more can absolutely be more. You have a natural confidence with color and visual complexity that most artists spend years trying to develop. Your pieces are not background objects — they command space, generate conversation, and leave an impression. The risk in your path is losing coherence; the gift is that your work will never be forgettable. Learning to build a rich, layered visual language that is internally consistent — that has its own logic even when it's bold — is your mastery path. And it's one of the most exciting in all of ceramics.",
+    traits:["Bold","Layered","Color-fluent","Memorable","Generous"],
+    palette:["#C84830","#D08020","#4870A0","#508050","#A04880"],
+    paletteNames:["Ember Red","Saffron","Cobalt","Forest","Mulberry"],
+    artists:[
+      {name:"Grayson Perry", country:"UK"},
+      {name:"Virgil Ortiz", country:"USA / Cochiti Pueblo"},
+      {name:"Roberto Lugo", country:"USA"},
+      {name:"Marek Cecula", country:"Poland / USA"},
+      {name:"Betty Woodman", country:"USA"},
+    ],
+    bgGlow:"radial-gradient(ellipse 65% 65% at 68% 35%, rgba(200,72,48,0.12) 0%,transparent 62%), radial-gradient(ellipse 40% 50% at 18% 78%, rgba(80,128,80,0.07) 0%,transparent 55%)"
+  }
+};
+
+// ═══════════════════════════════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════════════════════════════
+let qIdx=0, selOpt=null, bridgeShown=false;
+let scores={minimalist:0,organic:0,expressive:0,textural:0,narrative:0,maximalist:0};
+
+// ═══════════════════════════════════════════════════════════════════
+//  NAV
+// ═══════════════════════════════════════════════════════════════════
+function goTo(id) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='pg-quiz') renderQ();
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  QUIZ ENGINE
+// ═══════════════════════════════════════════════════════════════════
+function renderQ() {
+  if(qIdx>=QS.length){ showResult(); return; }
+
+  if(!bridgeShown && QS[qIdx].st===2){
+    bridgeShown=true; showBridge(); return;
+  }
+
+  const q=QS[qIdx]; selOpt=null;
+  const TOTAL=QS.length;
+
+  document.getElementById('sideStage').textContent=q.lbl;
+  document.getElementById('progFill').style.width=((qIdx/TOTAL)*100)+'%';
+  document.getElementById('qNum').textContent=qIdx;
+  document.getElementById('qTotal').textContent=TOTAL;
+
+  const letters=['A','B','C','D','E'];
+  document.getElementById('quizMain').innerHTML=`
+    <div class="fade">
+      <p class="q-stage-lbl">${q.lbl} · Question ${qIdx+1}</p>
+      <div class="q-text">${q.q}</div>
+      <div class="q-sub">${q.sub}</div>
+      <div class="q-opts">
+        ${q.opts.map((o,i)=>`
+          <button class="q-opt" onclick="pick(this,${i})" style="color:#1A1208;">
+            <span class="opt-ltr" style="color:#1A1208;border-color:rgba(26,18,8,0.3);">${letters[i]}</span>
+            <span style="color:#1A1208;">${o.t}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="q-nav">
+        <button class="btn-next" id="btnNext" onclick="advance()">
+          ${qIdx===TOTAL-1?'See my result →':'Next →'}
+        </button>
+        <span class="q-ct">${qIdx+1} / ${TOTAL}</span>
+      </div>
+    </div>
+  `;
+}
+
+function pick(el,i){
+  document.querySelectorAll('.q-opt').forEach(b=>b.classList.remove('sel'));
+  el.classList.add('sel'); selOpt=i;
+  document.getElementById('btnNext').classList.add('on');
+}
+
+function advance(){
+  if(selOpt===null) return;
+  const v=QS[qIdx].opts[selOpt].v;
+  Object.entries(v).forEach(([k,pts])=>{ scores[k]=(scores[k]||0)+pts; });
+  console.log('Scores after Q'+(qIdx+1)+':', JSON.stringify(scores));
+  qIdx++;
+
+  const m=document.getElementById('quizMain');
+  m.style.cssText='opacity:0;transform:translateY(-10px);transition:opacity .22s,transform .22s';
+  setTimeout(()=>{ m.style.cssText=''; renderQ(); }, 240);
+}
+
+function showBridge(){
+  document.getElementById('quizMain').innerHTML=`
+    <div class="stage-bridge fade">
+      <p class="q-stage-lbl" style="margin-bottom:18px;">Stage 2 of 2</p>
+      <h3>Now we go <em>deeper</em></h3>
+      <p>Stage 1 mapped your immediate instincts — what your hands and eyes already know. Stage 2 goes further: your values, what you want your work to mean, the kind of artist you're becoming. Take a breath and answer from that place.</p>
+      <button class="btn-p" onclick="continueBridge()">Continue →</button>
+    </div>
+  `;
+}
+
+function continueBridge(){
+  const m=document.getElementById('quizMain');
+  m.style.cssText='opacity:0;transition:opacity .22s';
+  setTimeout(()=>{ m.style.cssText=''; renderQ(); },220);
+}
+
+// ═══════════════════════════════════════════════════════════════════
+//  RESULT
+// ═══════════════════════════════════════════════════════════════════
+function showResult(){
+  const sorted=Object.entries(scores).sort((a,b)=>b[1]-a[1]);
+  const topKey=sorted[0][0];
+  const secondKey=sorted[1][0];
+  const p=PROFILES[topKey];
+  const p2=PROFILES[secondKey];
+
+  const swatches=p.palette.map((c,i)=>
+    `<div class="pal-sw" style="background:${c}" title="${p.paletteNames[i]}"></div>`
+  ).join('');
+
+  const artistRows=p.artists.map(a=>`
+    <div class="artist-item">
+      ${a.name}
+      <span class="artist-country">${a.country}</span>
+    </div>
+  `).join('');
+
+  const traits=p.traits.map(t=>`<div class="r-trait">${t}</div>`).join('');
+
+  document.getElementById('pg-result').innerHTML=`
+    <div class="result-hero">
+      <div class="r-glow" style="background:${p.bgGlow}"></div>
+      <div class="result-inner">
+
+        <div class="fade">
+          <div class="r-tag">Your creative archetype</div>
+          <h1 class="r-name">${p.name[0]}<br><em>${p.name[1]}</em></h1>
+          <p class="r-tagline">"${p.tagline}"</p>
+          <p class="r-desc">${p.desc}</p>
+          <div class="r-traits">${traits}</div>
+        </div>
+
+        <div class="r-cards fade d2">
+
+          <div class="r-card">
+            <p class="r-card-tag">✦ Color direction</p>
+            <h4>Your palette to explore</h4>
+            <div class="palette-row">${swatches}</div>
+            <div class="pal-names">${p.paletteNames.map(n=>`<span class="pal-name">${n}</span>`).join('<span class="pal-name" style="opacity:0.3">·</span>')}</div>
+          </div>
+
+          <div class="r-card">
+            <p class="r-card-tag">✦ Study these artists</p>
+            <h4>Your reference constellation</h4>
+            <div class="artist-list">${artistRows}</div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <div class="r-secondary fade">
+      <p>Your result also has a strong resonance with <strong>${p2.name.join(' ')}</strong> — the ${p2.tagline.toLowerCase()} You may find yourself moving between both as your style develops.</p>
+    </div>
+
+    <div class="r-restart">
+      <button class="btn-restart" onclick="restartQuiz()">Take it again ↺</button>
+    </div>
+
+    <footer>
+      <span class="f-brand">@serenacreando</span>
+      <span class="f-note">Module 12 · Style Discovery · Complementary material</span>
+    </footer>
+  `;
+
+  goTo('pg-result');
+}
+
+function restartQuiz(){
+  qIdx=0; selOpt=null; bridgeShown=false;
+  scores={minimalist:0,organic:0,expressive:0,textural:0,narrative:0,maximalist:0};
+  goTo('pg-quiz');
+}
+</script>
+</body>
+</html>
